@@ -19,7 +19,7 @@ if (!['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname) || base.protoco
   throw new Error('Only a local HTTP fixture preview is supported.');
 }
 if (!base.pathname.endsWith('/')) base.pathname += '/';
-const themes = ['teal-amber', 'deep-indigo', 'forest-terracotta'];
+const themes = ['star-trail', 'teal-amber', 'deep-indigo', 'forest-terracotta'];
 const targets = [
   { slug: 'research', width: 1440, points: [
     { name: 'page heading', selector: '.page-heading' },
@@ -141,7 +141,7 @@ async function measure(page, point) {
       }
     }
     const samples = report.results.flatMap(group => group.values);
-    report.status = samples.length === 30 && samples.every(value => {
+    report.status = samples.length === themes.length * 2 * targets.reduce((sum, target) => sum + target.points.length, 0) && samples.every(value => {
       if (value.status !== 'measured') return false;
       const size = Number.parseFloat(value.fontSize);
       const large = size >= 24 || (size >= 18.66 && Number(value.fontWeight) >= 700);

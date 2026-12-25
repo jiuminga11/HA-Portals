@@ -21,6 +21,7 @@ export default function Header({ siteConfig }: { siteConfig: SiteConfig | null }
   const [attempt, setAttempt] = useState(0);
   const [desktopFits, setDesktopFits] = useState(false);
   const labels = locale === "en" ? en : zh;
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDialogElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenuRef = useRef<HTMLButtonElement>(null);
@@ -37,6 +38,14 @@ export default function Header({ siteConfig }: { siteConfig: SiteConfig | null }
     }).catch(() => { if (!cancelled) setNavigationState("error"); });
     return () => { cancelled = true; };
   }, [attempt]);
+
+  // Transparent over the sky; gains a surface once content scrolls beneath it.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   // Measure natural, unwrapped labels rather than guessing a page-count limit.
   // The inert measuring copy never enters keyboard or screen-reader navigation.
@@ -72,36 +81,36 @@ export default function Header({ siteConfig }: { siteConfig: SiteConfig | null }
   ) : navigationState === "loading" ? <p role="status" className="sr-only">{labels.navigationLoading}</p> : null;
 
   return <>
-    <header data-no-print className="site-header fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+    <header data-no-print data-scrolled={scrolled || undefined} className="site-header fixed top-0 left-0 right-0 z-50">
+      <div className="gutter">
         <div ref={rowRef} className="flex items-center justify-between gap-3 h-16">
           <Link ref={brandRef} to={localePath("/", locale)} className="site-brand flex min-w-0 items-center gap-2" onClick={() => setMobileOpenPath(null)} title={siteConfig?.site_title || t.nav.home}>
             {siteConfig?.logo_url && <img src={resolveMediaUrl(siteConfig.logo_url)} alt="" className="h-9 w-9 shrink-0 object-contain" />}
-            <span className="font-display font-bold tracking-tight truncate text-xl">{siteConfig?.site_title || t.nav.home}</span>
+            <span className="font-display font-semibold truncate text-lg">{siteConfig?.site_title || t.nav.home}</span>
           </Link>
-          <div ref={measureRef} aria-hidden="true" inert className="header-nav-measure flex gap-1">
-            {navItems.map(item => <span key={item.slug} className="px-3 py-2 text-base font-medium whitespace-nowrap">{item.label}</span>)}
+          <div ref={measureRef} aria-hidden="true" inert className="header-nav-measure flex">
+            {navItems.map(item => <span key={item.slug} className="px-4 py-2 text-[0.9375rem] whitespace-nowrap">{item.label}</span>)}
           </div>
-          <nav aria-label={labels.navigation} className={desktopFits ? "flex items-center gap-1 shrink-0" : "hidden"}>
+          <nav aria-label={labels.navigation} className={desktopFits ? "flex items-center shrink-0" : "hidden"}>
             {navItems.map(item => <Link key={item.slug} to={item.path} aria-current={isActive(item.path) ? "page" : undefined}
-              className="public-nav-link px-3 py-2 text-base font-medium whitespace-nowrap" onClick={() => setMobileOpenPath(null)}>{item.label}</Link>)}
+              className="public-nav-link px-4 py-2 text-[0.9375rem] whitespace-nowrap" onClick={() => setMobileOpenPath(null)}>{item.label}</Link>)}
           </nav>
           <div ref={controlsRef} className="flex items-center gap-1 shrink-0">
-            <button type="button" onClick={toggleLocale} title={labels.switchLanguage} className="header-control px-2.5 py-2 text-xs font-bold rounded-md">{t.common.switchLanguage}</button>
+            <button type="button" onClick={toggleLocale} title={labels.switchLanguage} className="header-control px-2.5 py-2 text-sm font-medium rounded">{t.common.switchLanguage}</button>
             <button type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel} className="header-control p-2 rounded-lg">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                 {resolvedTheme === "dark" ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></> : <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />}
               </svg>
             </button>
             <button type="button" onClick={() => setTheme("system")} aria-label={labels.useSystemTheme} aria-pressed={theme === "system"} title={labels.useSystemTheme}
               className="header-control hidden lg:inline-flex p-2 rounded-lg">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8m-4-4v4" />
               </svg>
             </button>
             <button ref={menuButtonRef} type="button" className={`header-control p-2 rounded-lg ${desktopFits ? "hidden" : ""}`}
               onClick={() => setMobileOpenPath(mobileOpen ? null : location.pathname)} aria-label={t.common.toggleMenu} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
             </button>
           </div>
         </div>
@@ -122,7 +131,7 @@ export default function Header({ siteConfig }: { siteConfig: SiteConfig | null }
         {navigationFeedback}
         <nav id="mobile-navigation" className="flex flex-col gap-2">
           {navItems.map(item => <Link key={item.slug} to={item.path} aria-current={isActive(item.path) ? "page" : undefined}
-            onClick={() => setMobileOpenPath(null)} className="public-nav-link px-4 py-3 rounded-xl text-lg font-medium [overflow-wrap:anywhere]">{item.label}</Link>)}
+            onClick={() => setMobileOpenPath(null)} className="public-nav-link py-3 text-2xl font-medium [overflow-wrap:anywhere]">{item.label}</Link>)}
         </nav>
         <div className="mt-5 pt-4 border-t flex flex-wrap gap-2" style={{ borderColor: "var(--hairline)" }}>
           <button type="button" className="header-control rounded-lg px-3 py-3 text-sm" onClick={toggleLocale}>{labels.switchLanguage}</button>

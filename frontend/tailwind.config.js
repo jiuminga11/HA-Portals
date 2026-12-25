@@ -1,3 +1,6 @@
+// System fonts only: no external font requests (Google Fonts is unreliable in China).
+const SANS = ['"PingFang SC"', '"HarmonyOS Sans SC"', '"MiSans"', '"Noto Sans SC"', '"Noto Sans CJK SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,26 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: [
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          '"PingFang SC"',
-          '"Hiragino Sans GB"',
-          '"Microsoft YaHei"',
-          'sans-serif',
-        ],
-        display: [
-          'ui-serif',
-          'Georgia',
-          '"Times New Roman"',
-          '"Songti SC"',
-          '"STSong"',
-          'SimSun',
-          'serif',
-        ],
+        sans: SANS,
+        display: SANS,
         mono: [
           'ui-monospace',
           'SFMono-Regular',

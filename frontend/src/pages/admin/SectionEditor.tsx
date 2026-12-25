@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
-import type { SectionType, Page, RichTextContent, ImageGalleryContent, DataTableContent, ExternalLinksContent, VideoContent, MetricCardsContent, TimelineContent, ProfileHeroContent, CtaBandContent } from "../../types";
+import type { SectionType, Page, RichTextContent, ImageGalleryContent, DataTableContent, ExternalLinksContent, VideoContent, MetricCardsContent, TimelineContent, ProfileHeroContent, CtaBandContent, JudgmentDemoContent, FeaturedWorkContent, ConvergingPathsContent } from "../../types";
 import { getSections, createSection, updateSection } from "../../api/sections";
 import { getAdminPages } from "../../api/admin-pages";
 import { useLocale } from "../../hooks/useLocale";
@@ -16,7 +16,7 @@ import ProfileHeroEditor from "../../components/editor/ProfileHeroEditor";
 import CtaBandEditor from "../../components/editor/CtaBandEditor";
 import { conflictMessage, isRevisionConflict } from "../../lib/securityMessages";
 
-type ContentTypes = RichTextContent | ImageGalleryContent | DataTableContent | ExternalLinksContent | VideoContent | MetricCardsContent | TimelineContent | ProfileHeroContent | CtaBandContent;
+type ContentTypes = RichTextContent | ImageGalleryContent | DataTableContent | ExternalLinksContent | VideoContent | MetricCardsContent | TimelineContent | ProfileHeroContent | CtaBandContent | JudgmentDemoContent | FeaturedWorkContent | ConvergingPathsContent;
 
 const DEFAULT_CONTENT: Record<SectionType, ContentTypes> = {
   rich_text: { body: "" },
@@ -28,6 +28,9 @@ const DEFAULT_CONTENT: Record<SectionType, ContentTypes> = {
   timeline: { items: [], layout: "vertical" },
   profile_hero: { avatar_url: "", name_zh: "", name_en: "", tagline_zh: "", tagline_en: "", mission_zh: "", mission_en: "", tags: [], social_links: [], cta_buttons: [] },
   cta_band: { description_zh: "", description_en: "", buttons: [] },
+  judgment_demo: { case_zh: "", case_en: "", claim_zh: "", claim_en: "", steps: [], closing_zh: "", closing_en: "", disclaimer_zh: "", disclaimer_en: "" },
+  featured_work: { lead_zh: "", lead_en: "", media_url: "", media_caption_zh: "", media_caption_en: "", stages: [], metrics: [], scope_zh: "", scope_en: "", buttons: [] },
+  converging_paths: { paths: [], destination_title_zh: "", destination_title_en: "", destination_text_zh: "", destination_text_en: "", buttons: [] },
 };
 
 function parseSectionType(value: string | null): SectionType {
@@ -252,6 +255,9 @@ export default function SectionEditor() {
             onChange={(c) => setContent(c)}
           />
         );
+      default:
+        // Display prototypes: their forms follow once the owner approves the layout.
+        return <p className="text-sm text-slate-500">{t.admin.editorPending}</p>;
     }
   };
 

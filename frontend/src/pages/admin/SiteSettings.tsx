@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getSiteConfig, updateSiteConfig } from "../../api/siteConfig";
 import type { SiteConfig } from "../../types";
 import ImageUpload from "../../components/common/ImageUpload";
-import { THEME_PRESETS } from "../../themes/presets";
+import { applyBrandColors, DEFAULT_PRESET, THEME_PRESETS } from "../../themes/presets";
 import { useLocale } from "../../hooks/useLocale";
 import { useUnsavedChanges } from "../../hooks/useUnsavedChanges";
 import { conflictMessage, isRevisionConflict } from "../../lib/securityMessages";
@@ -68,9 +68,7 @@ export default function SiteSettings() {
     const preview = previewRef.current;
     if (!preview || !form) return;
     preview.style.cssText = "";
-    preview.style.setProperty("--color-primary", form.primary_color);
-    preview.style.setProperty("--color-gradient", form.gradient_color);
-    preview.style.setProperty("--color-accent", form.accent_color);
+    applyBrandColors(preview.style, form);
     preview.style.fontSize = ({ standard: "16px", large: "18px", "extra-large": "20px" }[form.font_size] || "16px");
   }, [form, loading]);
 
@@ -84,7 +82,7 @@ export default function SiteSettings() {
     if (!preset) return;
     setMessage(null);
     setForm(previous => previous ? { ...previous, theme_preset: id,
-      primary_color: preset.colors["--color-primary"], gradient_color: preset.colors["--color-gradient"], accent_color: preset.colors["--color-accent"],
+      primary_color: preset.colors.primary, gradient_color: preset.colors.gradient, accent_color: preset.colors.accent,
     } : previous);
   };
   const save = async () => {
@@ -148,7 +146,7 @@ export default function SiteSettings() {
             </select></label>
           </div>
           <p className="text-sm text-slate-500 mb-4">{t.settings.defaultThemeHint}</p>
-          <div ref={previewRef} data-theme={THEME_PRESETS.some(preset => preset.id === form.theme_preset) ? form.theme_preset : "teal-amber"}
+          <div ref={previewRef} data-theme={THEME_PRESETS.some(preset => preset.id === form.theme_preset) ? form.theme_preset : DEFAULT_PRESET}
             className={`settings-preview rounded-xl p-5${form.default_theme === "dark" || (form.default_theme === "system" && systemDark) ? " dark" : ""}`}>
             <p className="font-semibold mb-3">{t.settings.preview}</p>
             <p>{form.site_title || t.settings.previewText}</p>

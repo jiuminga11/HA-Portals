@@ -19,7 +19,7 @@ function ThumbnailImage({ src, alt, labels }: { src: string; alt: string; labels
   const [failed, setFailed] = useState(false);
   if (!src || failed) return <span className="flex h-full items-center p-3 text-sm reading-muted [overflow-wrap:anywhere]">{src ? labels.thumbnailFailed : labels.invalidImage}</span>;
   return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)}
-    className="w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none motion-safe:group-hover:scale-105" />;
+    className="w-full h-full object-cover transition-transform duration-500 motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]" />;
 }
 
 function PreviewImage({ src, alt, labels }: { src: string; alt: string; labels: typeof zh }) {
@@ -29,7 +29,7 @@ function PreviewImage({ src, alt, labels }: { src: string; alt: string; labels: 
     {status === "loading" && <p role="status" className="text-sm">{labels.loadingImage}</p>}
     {status === "error" && <p role="alert" className="text-center [overflow-wrap:anywhere]">{src ? labels.imageFailed : labels.invalidImage}</p>}
     {src && <img key={attempt} src={src} alt={alt} decoding="async" hidden={status === "error"}
-      className="gallery-preview-image object-contain rounded-xl" onLoad={() => setStatus("ready")} onError={() => setStatus("error")} />}
+      className="gallery-preview-image object-contain" onLoad={() => setStatus("ready")} onError={() => setStatus("error")} />}
     <div className="flex flex-wrap justify-center gap-4 text-sm">
       <button type="button" aria-disabled={!src || status === "loading"} className="underline underline-offset-4 aria-disabled:opacity-50"
         onClick={() => { if (src && status !== "loading") { setStatus("loading"); setAttempt(value => value + 1); } }}>{labels.retryImage}</button>
@@ -58,22 +58,22 @@ export default function ImageGallery({ content }: Props) {
   useModalDialog(Boolean(previewItem), dialogRef, closeRef, triggerRef);
   const close = () => setPreviewIndex(null);
   const move = (direction: -1 | 1) => setPreviewIndex(index => index === null ? null : Math.max(0, Math.min(items.length - 1, index + direction)));
-  const colClass: Record<number, string> = { 2: "grid-cols-2", 3: "grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4", 5: "grid-cols-2 sm:grid-cols-5", 6: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" };
+  const colClass: Record<number, string> = { 2: "grid-cols-2", 3: "grid-cols-2 sm:grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4", 5: "grid-cols-2 sm:grid-cols-5", 6: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" };
   const gridClass = colClass[Math.min(Math.max(columns, 2), 6)] || "grid-cols-2 sm:grid-cols-4";
-  if (!items.length) return <p className="reading-muted text-center py-8">{t.section.noImages}</p>;
+  if (!items.length) return <p className="section-empty">{t.section.noImages}</p>;
 
   return <div>
-    <div className={`grid ${gridClass} gap-4`}>
+    <div className={`grid ${gridClass} gap-x-5 gap-y-8`}>
       {pageItems.map((item, index) => {
         const src = mediaSource(item.url);
         return <button type="button" key={startIndex + index}
-        className="gallery-thumbnail group relative min-w-0 overflow-hidden glass-card rounded-xl text-left"
+        className="gallery-thumbnail group relative min-w-0 text-left"
         aria-label={`${labels.openImage}: ${item.caption || t.section.imageAlt}`}
         onClick={event => { triggerRef.current = event.currentTarget; setPreviewIndex(startIndex + index); }}>
-        <div className="aspect-square overflow-hidden">
+        <div className="gallery-frame">
           <ThumbnailImage key={src} src={src} alt={item.caption || t.section.imageAlt} labels={labels} />
         </div>
-        {item.caption && <p lang={contentLang(item.caption)} className="p-3 text-base [overflow-wrap:anywhere]">{item.caption}</p>}
+        {item.caption && <p lang={contentLang(item.caption)} className="gallery-label [overflow-wrap:anywhere]">{item.caption}</p>}
       </button>;
       })}
     </div>
@@ -84,7 +84,7 @@ export default function ImageGallery({ content }: Props) {
       <button type="button" className="gallery-page-button" onClick={() => setCurrentPage(Math.min(totalPages - 1, pageIndex + 1))} disabled={pageIndex === totalPages - 1}>{t.pagination.next}</button>
     </nav>}
     <dialog ref={dialogRef} aria-labelledby={titleId} aria-describedby={previewItem?.caption ? captionId : undefined}
-      className="gallery-dialog p-0 border-0 rounded-2xl"
+      className="gallery-dialog p-0 border-0 "
       onCancel={event => { event.preventDefault(); close(); }}
       onClick={event => {
         const bounds = event.currentTarget.getBoundingClientRect();

@@ -20,6 +20,9 @@ const TYPE_COLORS: Record<SectionType, string> = {
   timeline: "bg-teal-50 text-teal-700 border border-teal-200",
   profile_hero: "bg-indigo-50 text-indigo-700 border border-indigo-200",
   cta_band: "bg-rose-50 text-rose-700 border border-rose-200",
+  judgment_demo: "bg-slate-100 text-slate-700 border border-slate-200",
+  featured_work: "bg-slate-100 text-slate-700 border border-slate-200",
+  converging_paths: "bg-slate-100 text-slate-700 border border-slate-200",
 };
 
 const SECTION_TYPES: SectionType[] = [

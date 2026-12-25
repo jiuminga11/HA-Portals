@@ -7,6 +7,12 @@ export function contentLang(text: string): string | undefined {
   return undefined;
 }
 
+/** Approximate rendered width in em, so display type can be sized to its text. */
+export function textUnits(text: string): number {
+  const units = [...text].reduce((sum, char) => sum + (/[\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/u.test(char) ? 1 : 0.58), 0);
+  return Math.max(1, Math.round(units * 100) / 100);
+}
+
 /** Presentation only: keep stored HTML untouched, remove only a matching leading
  * heading, and keep the page h1 unique. Never remove an unmatched content heading. */
 export function prepareRichText(body: string, titles: string[], locale: "zh" | "en"): string {

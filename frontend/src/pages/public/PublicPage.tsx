@@ -1,12 +1,13 @@
-import { Fragment, useEffect, useLayoutEffect, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import type { Page, Section } from "../../types";
 import type { PublicPageContext } from "../../components/layout/PublicLayout";
 import { basePath, resolveMediaUrl } from "../../lib/basePath";
 import { localePath } from "../../lib/localePath";
+import StarTrails from "../../components/common/StarTrails";
 import SectionRenderer from "../../components/display/SectionRenderer";
 import { useLocale } from "../../hooks/useLocale";
-import { contentLang } from "../../lib/displayContent";
+import { contentLang, textUnits } from "../../lib/displayContent";
 
 interface Props { slug: string }
 
@@ -118,37 +119,38 @@ export default function PublicPage({ slug }: Props) {
   // Do not show the previous page's sections while a new route begins loading.
   if (loading || (page && page.slug !== slug)) return (
     <div role="status" className="public-state public-loading px-4 py-24 text-center">
-      <div aria-hidden="true" className="mx-auto mb-5 h-10 w-10 rounded-full border-2 border-primary border-t-transparent animate-spin motion-reduce:animate-none" />
       <p>{t.common.loading}</p>
     </div>
   );
 
   if (error || !page) return (
     <div className="public-state min-h-[60vh] px-4 py-24 text-center">
-      <h1 className="font-display text-3xl font-semibold mb-4">{error === "notFound" ? t.publicPage.notFoundTitle : t.publicPage.errorTitle}</h1>
+      <h1 className="font-display section-title mb-4">{error === "notFound" ? t.publicPage.notFoundTitle : t.publicPage.errorTitle}</h1>
       <p role="alert" className="reading-muted max-w-xl mx-auto mb-6">{t.publicPage[error || "networkError"]}</p>
-      {error !== "notFound" && <button className="public-action rounded-lg px-5 py-3 font-medium" onClick={() => setAttempt((value) => value + 1)}>{t.publicPage.retry}</button>}
+      {error !== "notFound" && <button className="button-lead" onClick={() => setAttempt((value) => value + 1)}>{t.publicPage.retry}</button>}
       <Link className="inline-block mx-3 mt-4 underline underline-offset-4" to={localePath("/", locale)}>{t.publicPage.returnHome}</Link>
     </div>
   );
 
   const title = localized(page.title_zh, page.title_en);
   const firstHero = sections.findIndex(section => section.type === "profile_hero");
-  const homeIntroduction = slug === "home" && (siteConfig?.project_title || siteConfig?.banner_url) ? (
-    <div className="relative px-4 sm:px-6 lg:px-8 xl:px-10 pt-8">
-      {siteConfig.project_title && <p lang={contentLang(siteConfig.project_title)} className="reading-muted text-lg whitespace-pre-wrap [overflow-wrap:anywhere]">{siteConfig.project_title}</p>}
-      {siteConfig.banner_url && <img className="mt-5 w-full max-h-[28rem] object-contain rounded-xl" src={resolveMediaUrl(siteConfig.banner_url)} alt={siteConfig.project_title || siteConfig.site_title || ""} />}
+  // The header already carries the site title; only a distinct subtitle adds anything.
+  const subtitle = siteConfig?.project_title === siteConfig?.site_title ? "" : siteConfig?.project_title;
+  const homeIntroduction = slug === "home" && (subtitle || siteConfig?.banner_url) ? (
+    <div className="home-introduction gutter">
+      {subtitle && <p lang={contentLang(subtitle)} className="whitespace-pre-wrap [overflow-wrap:anywhere]">{subtitle}</p>}
+      {siteConfig?.banner_url && <img src={resolveMediaUrl(siteConfig.banner_url)} alt={siteConfig.project_title || siteConfig.site_title || ""} />}
     </div>
   ) : null;
   return (
-    <div className="public-page tech-bg">
-      {(slug !== "home" || firstHero === -1) && <header className="relative px-4 sm:px-6 lg:px-8 xl:px-10 pt-12 sm:pt-16 pb-4">
-        <h1 lang={contentLang(title)} className="page-heading font-display text-4xl sm:text-5xl font-bold [overflow-wrap:anywhere]">{title}</h1>
-        {slug === "research" && sections.length > 0 && <nav aria-label={t.publicPage.onThisPage} className="section-nav mt-8 rounded-xl p-4 sm:p-5">
-          <p className="reading-muted text-sm mb-3">{t.publicPage.onThisPage}</p>
-          <ul className="flex flex-wrap gap-2 sm:gap-3">
+    <div className="public-page">
+      {(slug !== "home" || firstHero === -1) && <header className="page-sky gutter">
+        <div aria-hidden="true" className="sky"><StarTrails poleX={0.8} poleY={1.02} /></div>
+        <h1 lang={contentLang(title)} className="page-heading font-display [overflow-wrap:anywhere]" style={{ "--units": textUnits(title) } as CSSProperties}>{title}</h1>
+        {slug === "research" && sections.length > 0 && <nav aria-label={t.publicPage.onThisPage} className="section-nav">
+          <ul>
             {sections.map((section) => <li key={section.id} className="min-w-0 max-w-full">
-              <a lang={contentLang(localized(section.title_zh, section.title_en))} className="inline-block rounded-md px-3 py-2 underline underline-offset-4 [overflow-wrap:anywhere]" href={`#section-${section.id}`}>{localized(section.title_zh, section.title_en)}</a>
+              <a lang={contentLang(localized(section.title_zh, section.title_en))} className="[overflow-wrap:anywhere]" href={`#section-${section.id}`}>{localized(section.title_zh, section.title_en)}</a>
             </li>)}
           </ul>
         </nav>}

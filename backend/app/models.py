@@ -27,11 +27,11 @@ class SiteConfig(Base):
     logo_url: str | None = Column(String(500), nullable=True)
     banner_url: str | None = Column(String(500), nullable=True)
     footer_text: str = Column(String(500), nullable=False, default="")
-    primary_color: str = Column(String(20), nullable=False, default="#4F46E5")
-    gradient_color: str = Column(String(20), nullable=False, default="#7C3AED")
-    accent_color: str = Column(String(20), nullable=False, default="#F59E0B")
+    primary_color: str = Column(String(20), nullable=False, default="#22387A")
+    gradient_color: str = Column(String(20), nullable=False, default="#B5561F")
+    accent_color: str = Column(String(20), nullable=False, default="#B5561F")
     theme_preset: str = Column(
-        String(50), nullable=False, default="teal-amber"
+        String(50), nullable=False, default="star-trail"
     )
     font_size: str = Column(String(20), nullable=False, default="standard")
     default_theme: str = Column(String(20), nullable=False, default="system")

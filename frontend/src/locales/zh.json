@@ -2,7 +2,6 @@
   "nav": { "home": "首页", "about": "关于", "research": "研究", "projects": "项目", "honors": "荣誉", "cv": "简历", "blog": "博客", "admin": "管理" },
   "common": { "readMore": "阅读更多", "back": "返回", "viewCV": "查看简历", "contact": "联系方式", "language": "语言", "theme": "主题", "loading": "加载中...", "error": "加载失败", "toggleMenu": "切换导航菜单", "switchLanguage": "EN" },
   "home": { "viewResearch": "查看研究", "viewProjects": "查看项目" },
-  "footer": { "builtWith": "基于 FastAPI + React 构建" },
   "section": {
     "noData": "暂无数据",
     "noContent": "暂无内容",
@@ -13,6 +12,10 @@
     "present": "至今",
     "showAllTimeline": "展开全部经历（共 {count} 项）",
     "showRecentTimeline": "收起，仅显示最近经历"
+  },
+  "judgment": {
+    "aiSays": "AI 的判断", "firstReaction": "凭第一反应，你同意吗？", "agree": "同意", "disagree": "不同意", "multiple": "可以多选", "next": "继续", "reveal": "看看我的思考过程",
+    "resultTitle": "同一个案例，两条思考路径", "shift": "你的第一反应是「{first}」，走完四步后是「{last}」。", "you": "你", "ai": "AI", "separator": "、", "restart": "重新来一次"
   },
   "pagination": { "prev": "上一页", "next": "下一页" },
   "dataTable": { "index": "序号", "scrollHint": "表格较宽时，可左右滚动查看全部字段；键盘用户可聚焦表格后使用方向键。", "scrollLabel": "完整数据表格，可左右滚动" },
@@ -40,7 +43,7 @@
     "localeHint": "语言由 URL 决定：/ 为中文，/en/ 为英文。下列遗留 default_locale 值仅保留兼容，不覆盖网址语言：",
     "seo": "搜索与分享回退信息", "seoHint": "页面标题及描述优先使用页面管理中的内容；缺失时使用这里的站点回退值。分享图使用已配置图片，留空不输出。",
     "loadedError": "配置加载失败，无法保存。请重新加载，避免用默认值覆盖站点配置。", "saveError": "保存失败，输入仍保留，请检查后重试。", "saved": "设置已保存。公开页面下次加载时使用新配置。", "unsaved": "有未保存的修改",
-    "presetNames": { "teal-amber": "青蓝琥珀", "deep-indigo": "靛蓝鼠尾", "forest-terracotta": "森林赤陶", "cyber-purple": "赛博紫", "ink-blue-gold": "墨蓝金" },
+    "presetNames": { "star-trail": "星轨（默认）", "teal-amber": "青蓝琥珀", "deep-indigo": "靛蓝鼠尾", "forest-terracotta": "森林赤陶", "cyber-purple": "赛博紫", "ink-blue-gold": "墨蓝金" },
     "labels": { "site_title": "站点名称", "project_title": "首页站点副标题", "footer_text": "页脚文字", "logo_url": "导航标识图片", "banner_url": "首页横幅图片", "primary_color": "主色", "gradient_color": "渐变色", "accent_color": "强调色", "seo_default_title_zh": "中文默认页面标题", "seo_default_title_en": "英文默认页面标题", "seo_default_description_zh": "中文默认页面描述", "seo_default_description_en": "英文默认页面描述", "seo_og_image": "默认分享图片" },
     "hints": { "site_title": "显示在顶部导航；页面和 SEO 标题都缺失时也作为浏览器标题回退。", "project_title": "显示为首页站点介绍，并用于横幅替代文本；不替换 CMS 中的个人姓名。", "footer_text": "原样显示在每页底部，留空不显示，不自动添加个人信息。", "logo_url": "显示在顶部导航的站点名称旁，留空仅显示名称。", "banner_url": "仅在首页显示已配置的图片；留空不显示横幅。" }
   },
@@ -54,6 +57,7 @@
   "admin": {
     "shellTitle": "HA-PORTALS 管理后台", "visitSite": "访问前台", "logout": "退出登录", "menu": "管理菜单", "openMenu": "打开管理菜单", "closeMenu": "关闭菜单",
     "navigation": { "settings": "站点设置", "content": "内容管理", "pages": "页面管理", "files": "文件管理", "guide": "使用说明" },
+    "editorPending": "这个区块的编辑表单尚未完成，目前只能修改标题。",
     "chooseSectionType": "选择区块类型", "sectionTypeHint": "区块类型创建后不可修改",
     "contentManagement": "内容管理", "newSection": "新建区块", "editSection": "编辑区块",
     "page": "所属页面", "choosePage": "请选择所属页面", "pageUnavailable": "所属页面不可用，请选择有效页面；已有区块请返回列表检查。",
@@ -62,6 +66,6 @@
     "saved": "保存成功", "saveFailed": "保存失败，请检查内容后重试", "save": "保存", "saving": "保存中…", "cancel": "取消",
     "reorderFailed": "排序失败，已恢复原顺序，请重试。", "deleteFailed": "删除失败，请重试。", "updateFailed": "更新失败，请重试。",
     "moveUp": "上移", "moveDown": "下移", "edit": "编辑", "delete": "删除", "updating": "正在更新，请稍候…",
-    "types": { "rich_text": "富文本", "image_gallery": "图片展示", "data_table": "数据表格", "external_links": "外链", "video": "视频", "metric_cards": "指标卡片", "timeline": "时间线", "profile_hero": "个人头图", "cta_band": "行动号召" }
+    "types": { "rich_text": "富文本", "image_gallery": "图片展示", "data_table": "数据表格", "external_links": "外链", "video": "视频", "metric_cards": "指标卡片", "timeline": "时间线", "profile_hero": "个人头图", "cta_band": "行动号召", "judgment_demo": "互动判断", "featured_work": "代表作", "converging_paths": "汇聚轨迹" }
   }
 }

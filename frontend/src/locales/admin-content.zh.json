@@ -23,6 +23,9 @@
     "metric_cards": "适合数据指标展示",
     "timeline": "适合时间轴、经历展示",
     "profile_hero": "适合个人简介头图",
-    "cta_band": "适合行动号召、转化引导"
+    "cta_band": "适合行动号召、转化引导",
+    "judgment_demo": "让访客亲自判断一个虚构案例，再与 AI 的思路对照",
+    "featured_work": "用一段演示、关键步骤和数据介绍代表作",
+    "converging_paths": "把几段经历画成轨迹，汇到同一件事上"
   }
 }

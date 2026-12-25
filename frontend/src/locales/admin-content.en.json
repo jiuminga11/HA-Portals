@@ -23,6 +23,9 @@
     "metric_cards": "For displaying key metrics",
     "timeline": "For timelines and experience",
     "profile_hero": "For a personal introduction header",
-    "cta_band": "For calls to action and conversion prompts"
+    "cta_band": "For calls to action and conversion prompts",
+    "judgment_demo": "Lets visitors judge a fictional case and compare reasoning with an AI",
+    "featured_work": "Presents a flagship project with a demo, stages and evidence",
+    "converging_paths": "Draws several careers as trails meeting at one piece of work"
   }
 }

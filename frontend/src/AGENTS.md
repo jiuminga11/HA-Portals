@@ -1,6 +1,6 @@
 # FRONTEND SRC
 
-React 19 + TypeScript + Vite + TailwindCSS. Dark sci-tech visual theme.
+React 19 + TypeScript + Vite + TailwindCSS. Star-trail (星轨) visual theme: art-directed sky above a hard horizon, calm content below.
 
 ## STRUCTURE
 
@@ -35,10 +35,11 @@ src/
 ## CONVENTIONS
 
 - Theme colors via CSS variables (`--color-primary` etc.), NOT Tailwind color classes
-- Utility classes in `theme.css`: `.bg-primary`, `.glass`, `.glow-primary`, `.reveal`
+- Public layout and components are styled by semantic classes in `theme.css` (`.section-*`, `.hero-*`, `.sky`, `.button-lead`)
 - Scroll-reveal: SectionRenderer adds `.reveal` class, IntersectionObserver toggles `.visible`
 - System fonts only — never import Google Fonts or any external font
-- CSS-only animations — no framer-motion, GSAP, etc.
+- CSS transitions plus one canvas (`common/StarTrails.tsx`) — no framer-motion, GSAP, etc.
+- Hero hierarchy: the mission statement leads, the portrait stays a small byline avatar. Owner decision: no large portrait (reads as a motivational-speaker poster)
 - API types match backend Pydantic schemas — keep in sync manually
 - Empty config fallback in `Home.tsx` via `getDisplayConfig()`
 

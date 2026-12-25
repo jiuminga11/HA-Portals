@@ -12,48 +12,32 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 4rem;
 }
 
 body {
   margin: 0;
   background-color: var(--color-bg);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Noto Sans CJK SC",
+               "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--text-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s, color 0.3s;
-  font-size: 19px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Latin-first stack for English: CJK fonts draw curly quotes full-width. */
+html:lang(en) :is(body, .font-display) {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+               "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
 
 #root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-/* ─── Prose Overrides ──────────────────────────────────────────── */
-.prose a {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.prose a:hover {
-  color: var(--color-gradient);
-}
-.prose img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-}
-
-.prose p {
-  line-height: 1.75;
-}
-
-.prose p + p {
-  margin-top: 1.5em;
 }
 
 /* ─── Scrollbar ─────────────────────────────────────────────────── */
@@ -107,7 +91,7 @@ body {
 
 /* ─── Selection Color ──────────────────────────────────────────── */
 ::selection {
-  background: rgba(var(--color-primary-rgb), 0.24);
+  background: color-mix(in srgb, var(--color-primary) 28%, transparent);
   color: var(--text-base);
 }
 
@@ -118,6 +102,14 @@ body {
 
 /* ===== Print stylesheet — for CV / portfolio printing ===== */
 @media print {
+  /* Printing from a dark theme must not leave light ink on white paper. */
+  html[data-theme][data-theme] {
+    --ink: #000; --ink-2: #222; --reading-muted: #444; --reading-accent: #000;
+    --color-bg: #fff; --color-text: #000; --section-band-bg: transparent;
+  }
+  .sky { display: none !important; }
+  .page-sky, .profile-hero { min-height: 0 !important; }
+
   /* Reset to print-friendly colors */
   html, body {
     background: white !important;

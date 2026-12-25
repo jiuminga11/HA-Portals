@@ -10,30 +10,36 @@ import MetricCards from "./MetricCards";
 import Timeline from "./Timeline";
 import ProfileHero from "./ProfileHero";
 import CtaBand from "./CtaBand";
-import HXMark from "../common/HXMark";
+import JudgmentDemo from "./JudgmentDemo";
+import FeaturedWork from "./FeaturedWork";
+import ConvergingPaths from "./ConvergingPaths";
+import PhraseText from "../common/PhraseText";
+import StarTrails from "../common/StarTrails";
 import { contentLang } from "../../lib/displayContent";
 
 interface Props {
   section: Section;
   slug?: string;
-  /** §4.2 run-grouping: true for run[1..n] (consecutive same-type) — compact rhythm + title. */
+  /** Follows a section of the same type: tighter rhythm. */
   compact?: boolean;
   pageTitles?: string[];
 }
 
-/** §4.1 基础处理：type → treatment dispatch */
-type Treatment = "card" | "band" | "editorial" | "split" | "table";
+/** Layout per content type: reading matter gets a title rail, evidence gets full width. */
+type Treatment = "rail" | "wide" | "band" | "closing";
 
-const TREATMENT_MAP: Record<Section["type"], Treatment> = {
+const TREATMENT_MAP: Record<Exclude<Section["type"], "profile_hero">, Treatment> = {
   metric_cards: "band",
-  rich_text: "editorial",
-  timeline: "split",
-  data_table: "table",
-  image_gallery: "card",
-  video: "card",
-  external_links: "card",
-  profile_hero: "card", // unreachable — hero returns early
-  cta_band: "band",
+  rich_text: "rail",
+  timeline: "rail",
+  external_links: "rail",
+  data_table: "wide",
+  image_gallery: "wide",
+  video: "wide",
+  cta_band: "closing",
+  judgment_demo: "wide",
+  featured_work: "band",
+  converging_paths: "wide",
 };
 
 function renderContent(section: Section, slug?: string, pageTitles: string[] = []) {
@@ -56,6 +62,12 @@ function renderContent(section: Section, slug?: string, pageTitles: string[] = [
       return <ProfileHero content={section.content} headingLevel={slug === "home" ? "h1" : "h2"} />;
     case "cta_band":
       return <CtaBand content={section.content} />;
+    case "judgment_demo":
+      return <JudgmentDemo content={section.content} />;
+    case "featured_work":
+      return <FeaturedWork content={section.content} />;
+    case "converging_paths":
+      return <ConvergingPaths content={section.content} />;
     default:
       return null;
   }
@@ -117,137 +129,29 @@ export default function SectionRenderer({ section, slug, compact = false, pageTi
     ? <p className="original-notice mb-5 text-sm">{t.publicPage.originalContent}</p>
     : null;
 
-  // ProfileHero has its own full-width layout — skip the standard title wrapper
+  // The hero owns the full first screen, including the sky beneath the header.
   if (section.type === "profile_hero") {
     return (
-      <section ref={sectionRef} className="hero-section" id={`section-${section.id}`} style={{ scrollMarginTop: '80px' }}>
-        {originalNotice && <div className="px-4 sm:px-6 lg:px-8 xl:px-10 pt-6">{originalNotice}</div>}
+      <section ref={sectionRef} id={`section-${section.id}`}>
         {renderContent(section, slug, pageTitles)}
+        {originalNotice && <div className="gutter pt-8">{originalNotice}</div>}
       </section>
     );
   }
 
   const treatment = TREATMENT_MAP[section.type];
+  const title = localized(section.title_zh, section.title_en);
   const titleId = `section-${section.id}-title`;
+  const repeatsPageTitle = pageTitles.includes(title);
 
-  // §4.3 title spec: standard clamp(2rem, 3vw, 2.5rem); compact run[1..n] → 30px, still h2
-  const titleBlock = (
-    <div className={pageTitles.includes(localized(section.title_zh, section.title_en)) ? "sr-only" : "mb-8 max-w-4xl"}>
-      <h2
-        id={titleId}
-        lang={contentLang(localized(section.title_zh, section.title_en))}
-        className="font-display text-gradient"
-        style={{
-          fontSize: compact ? '1.875rem' : 'clamp(2rem, 3vw, 2.5rem)',
-          fontWeight: 700,
-          letterSpacing: '-0.02em',
-        }}
-      >
-        {localized(section.title_zh, section.title_en)}
-      </h2>
-      <HXMark variant="divider" className="mt-3 block" style={{ width: 120, height: 12 }} />
-    </div>
-  );
-
-  const content = <>
-    {originalNotice}
-    {renderContent(section, slug, pageTitles)}
-  </>;
-
-  // Compact mobile rhythm; keep a clear section break without desktop-sized gaps.
-  const rhythm = compact
-    ? "pt-4 pb-10 sm:pb-16"
-    : "py-10 sm:py-16";
-  const gutter = "px-4 sm:px-6 lg:px-8 xl:px-10";
-
-  const sectionProps = {
-    ref: sectionRef,
-    id: `section-${section.id}`,
-    "aria-labelledby": titleId,
-  } as const;
-
-  if (treatment === "band") {
-    return (
-      <section
-        {...sectionProps}
-        className={`${gutter} ${rhythm}`}
-        style={{
-          scrollMarginTop: '80px',
-          background: 'var(--section-band-bg)',
-          borderTop: '1px solid var(--section-band-border)',
-          borderBottom: '1px solid var(--section-band-border)',
-        }}
-      >
-        <div className="w-full">
-          {titleBlock}
-          {content}
-        </div>
-      </section>
-    );
-  }
-
-  if (treatment === "editorial") {
-    // §4.4 double-layer: outer frame defines gutter/available width (section-frame
-    // exposes --section-gutter), inner editorial-body clamps measure to 68ch.
-    return (
-      <section
-        {...sectionProps}
-        className={`section-frame ${gutter} ${rhythm}`}
-        style={{ scrollMarginTop: '80px' }}
-      >
-        <div className="editorial-body">
-          {titleBlock}
-          {content}
-        </div>
-      </section>
-    );
-  }
-
-  if (treatment === "split") {
-    // §4.1 split: sticky left rail (title) + right content; single column below lg
-    return (
-      <section
-        {...sectionProps}
-        className={`${gutter} ${rhythm}`}
-        style={{ scrollMarginTop: '80px' }}
-      >
-        <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-12">
-          <div className="lg:sticky lg:top-24 self-start">
-            {titleBlock}
-          </div>
-          <div>{content}</div>
-        </div>
-      </section>
-    );
-  }
-
-  if (treatment === "table") {
-    return (
-      <section
-        {...sectionProps}
-        className={`${gutter} ${rhythm}`}
-        style={{ scrollMarginTop: '80px' }}
-      >
-        <div className="w-full">
-          {titleBlock}
-          {content}
-        </div>
-      </section>
-    );
-  }
-
-  // card: image_gallery / video / external_links keep the glass-card wrapper
   return (
-    <section
-      {...sectionProps}
-      className={`${gutter} ${rhythm}`}
-      style={{ scrollMarginTop: '80px' }}
-    >
-      <div className="w-full">
-        <div className="glass-card rounded-2xl p-6 sm:p-8 lg:p-10 xl:p-12">
-          {titleBlock}
-          {content}
-        </div>
+    <section ref={sectionRef} id={`section-${section.id}`} aria-labelledby={titleId}
+      className={`section section-${treatment} gutter${compact ? " is-compact" : ""}${repeatsPageTitle ? " is-untitled" : ""}`}>
+      {treatment === "closing" && <div aria-hidden="true" className="sky"><StarTrails poleX={0.82} poleY={1.1} /></div>}
+      <h2 id={titleId} lang={contentLang(title)} className={repeatsPageTitle ? "sr-only" : "section-title font-display"}><PhraseText text={title} /></h2>
+      <div className="section-body">
+        {originalNotice}
+        {renderContent(section, slug, pageTitles)}
       </div>
     </section>
   );

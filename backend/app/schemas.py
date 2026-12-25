@@ -100,7 +100,7 @@ class SiteConfigUpdate(RevisionUpdateRequest):
     def validate_theme_preset(cls, v: str | None) -> str | None:
         if v is None:
             return v
-        allowed = ("teal-amber", "deep-indigo", "forest-terracotta", "cyber-purple", "ink-blue-gold")
+        allowed = ("star-trail", "teal-amber", "deep-indigo", "forest-terracotta", "cyber-purple", "ink-blue-gold")
         if v not in allowed:
             raise ValueError(f"theme_preset 必须为 {allowed} 之一")
         return v

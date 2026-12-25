@@ -7,12 +7,12 @@
   --admin-note: #f1f5f9;
   --admin-bg: #f8fafc;
   --admin-muted: #475569;
-  --admin-sidebar-bg: #0f172a;
+  --admin-sidebar-bg: #0d1429;
   --admin-sidebar-text: #cbd5e1;
   --admin-sidebar-muted: #a6b5ca;
-  --color-primary: #1e40af;
-  --color-primary-hover: #1e3a8a;
-  --color-primary-rgb: 30, 64, 175;
+  --color-primary: #22387a;
+  --color-primary-hover: #182a60;
+  --color-primary-rgb: 34, 56, 122;
   --color-gradient: #0e7490;
   --color-accent: #b45309;
   --color-bg: var(--admin-bg);
@@ -54,9 +54,10 @@
 .admin-shell :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .admin-shell button[aria-disabled="true"] { opacity: .6; cursor: wait; }
 .admin-shell .admin-sidebar { background: var(--admin-sidebar-bg); color: var(--admin-sidebar-text); }
-.admin-shell .admin-sidebar a:hover { background: #1e293b; }
+.admin-shell .admin-sidebar a:hover { background: #16203e; color: #fff; }
+.admin-shell .admin-sidebar a[aria-current="page"] { background: #22325f; color: #fff; }
 .admin-shell .admin-sidebar a:focus-visible, .admin-shell .admin-navigation-close:focus-visible { outline-color: #93c5fd; }
-.admin-shell .admin-navigation-dialog { width: min(22rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid #334155; border-radius: 1rem; background: var(--admin-sidebar-bg); color: var(--admin-sidebar-text); }
+.admin-shell .admin-navigation-dialog { width: min(22rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid #2a3657; border-radius: 1rem; background: var(--admin-sidebar-bg); color: var(--admin-sidebar-text); }
 .admin-shell .admin-navigation-dialog::backdrop { background: rgb(15 23 42 / .6); }
 .admin-shell .admin-navigation-close { border: 1px solid #64748b; }
 .admin-shell .admin-section-dialog { width: min(28rem, calc(100vw - 2rem)); }

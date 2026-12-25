@@ -4,6 +4,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { getSiteConfig } from "../../api/siteConfig";
 import type { SiteConfig } from "../../types";
+import { applyBrandColors, DEFAULT_PRESET } from "../../themes/presets";
 import { useTheme } from "../../hooks/useTheme";
 import { useLocale } from "../../hooks/useLocale";
 import zh from "../../locales/a11y.zh.json";
@@ -17,12 +18,8 @@ export interface PublicPageContext {
 function applyTheme(config: SiteConfig) {
   const root = document.documentElement;
   // Set data-theme attribute — CSS handles all color variables (see themes.css)
-  root.setAttribute("data-theme", config.theme_preset || "teal-amber");
-  // Individual color overrides from config (fine-tuning)
-  for (const [key, value] of [["--color-primary", config.primary_color], ["--color-gradient", config.gradient_color], ["--color-accent", config.accent_color]]) {
-    if (value) root.style.setProperty(key, value);
-    else root.style.removeProperty(key);
-  }
+  root.setAttribute("data-theme", config.theme_preset || DEFAULT_PRESET);
+  applyBrandColors(root.style, config);
   // Font size scaling
   const fontSizeMap: Record<string, string> = {
     standard: "16px",

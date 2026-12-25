@@ -103,7 +103,7 @@ def contrast_only(data):
         if not isinstance(group, dict):
             continue
         if (group.get('page') not in ('research', 'cv') or group.get('theme') not in
-                ('teal-amber', 'deep-indigo', 'forest-terracotta') or group.get('mode') not in ('light', 'dark')):
+                ('star-trail', 'teal-amber', 'deep-indigo', 'forest-terracotta') or group.get('mode') not in ('light', 'dark')):
             continue
         safe = {key: group[key] for key in ['page', 'theme', 'mode']}
         if number(group.get('viewportWidth'), 10000):

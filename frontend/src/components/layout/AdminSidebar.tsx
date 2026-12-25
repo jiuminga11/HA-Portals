@@ -57,17 +57,7 @@ export default function AdminSidebar({ className = "", onNavigate }: { className
     <aside
       className={`admin-sidebar shrink-0 min-h-0 flex-col ${className}`}
     >
-      <div
-        className="p-4"
-        style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
-      >
-        <p
-          className="text-xs uppercase tracking-widest"
-          style={{ color: 'var(--admin-sidebar-muted)', letterSpacing: '0.12em' }}
-        >
-          {t.admin.menu}
-        </p>
-      </div>
+      <p className="px-6 pt-5 pb-2 text-sm" style={{ color: "var(--admin-sidebar-muted)" }}>{t.admin.menu}</p>
       <nav aria-label={t.admin.menu} className="flex-1 p-3 space-y-1 overflow-y-auto">
         {navItems.map((item) => (
           <NavLink
@@ -75,22 +65,7 @@ export default function AdminSidebar({ className = "", onNavigate }: { className
             to={item.to}
             end={"end" in item && item.end}
             onClick={onNavigate}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                isActive
-                  ? "text-white"
-                  : "hover:text-white"
-              }`
-            }
-            style={({ isActive }) => isActive ? {
-              background: 'rgba(59,130,246,0.15)',
-              border: '1px solid rgba(59,130,246,0.2)',
-              color: '#93C5FD',
-              boxShadow: '0 0 12px rgba(59,130,246,0.15)',
-            } : {
-              color: 'var(--admin-sidebar-text)',
-              border: '1px solid transparent',
-            }}
+            className="flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium transition-colors duration-200"
           >
             {item.icon}
             {t.admin.navigation[item.label]}

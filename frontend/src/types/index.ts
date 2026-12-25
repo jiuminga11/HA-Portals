@@ -16,7 +16,8 @@ export interface Page {
 // ===== Section types =====
 export type SectionType =
   | "rich_text" | "image_gallery" | "data_table" | "external_links" | "video"
-  | "metric_cards" | "timeline" | "profile_hero" | "cta_band";
+  | "metric_cards" | "timeline" | "profile_hero" | "cta_band"
+  | "judgment_demo" | "featured_work" | "converging_paths";
 
 // ===== Content 类型 =====
 export interface RichTextContent {
@@ -125,7 +126,59 @@ export interface CtaBandContent {
   buttons: CTAButton[];
 }
 
-// ===== Discriminated union (9 types) =====
+export interface JudgmentDemoContent {
+  case_zh: string;
+  case_en: string;
+  claim_zh: string;
+  claim_en: string;
+  steps: {
+    stage: string;
+    stage_zh: string;
+    question_zh: string;
+    question_en: string;
+    multiple: boolean;
+    options: { label_zh: string; label_en: string }[];
+    ai_zh: string;
+    ai_en: string;
+  }[];
+  closing_zh: string;
+  closing_en: string;
+  disclaimer_zh: string;
+  disclaimer_en: string;
+}
+
+export interface FeaturedWorkContent {
+  lead_zh: string;
+  lead_en: string;
+  /** Image, .mp4 or .webm; empty hides the figure. */
+  media_url: string;
+  media_caption_zh: string;
+  media_caption_en: string;
+  stages: { name: string; name_zh: string; text_zh: string; text_en: string }[];
+  metrics: { value: string; label_zh: string; label_en: string }[];
+  /** Who or what the evidence was measured on. */
+  scope_zh: string;
+  scope_en: string;
+  buttons: CTAButton[];
+}
+
+export interface ConvergingPathsContent {
+  paths: {
+    title_zh: string;
+    title_en: string;
+    period: string;
+    items: { date: string; title_zh: string; title_en: string; detail_zh: string; detail_en: string }[];
+    insight_zh: string;
+    insight_en: string;
+  }[];
+  destination_title_zh: string;
+  destination_title_en: string;
+  destination_text_zh: string;
+  destination_text_en: string;
+  buttons: CTAButton[];
+}
+
+// ===== Discriminated union (12 types) =====
 export type Section = { revision?: string } & (
   | { id: number; page_id: number; title_zh: string; title_en: string; type: "rich_text";       sort_order: number; visible: boolean; content: RichTextContent;       created_at: string | null; updated_at: string | null; }
   | { id: number; page_id: number; title_zh: string; title_en: string; type: "image_gallery";   sort_order: number; visible: boolean; content: ImageGalleryContent;   created_at: string | null; updated_at: string | null; }
@@ -135,7 +188,10 @@ export type Section = { revision?: string } & (
   | { id: number; page_id: number; title_zh: string; title_en: string; type: "metric_cards";    sort_order: number; visible: boolean; content: MetricCardsContent;    created_at: string | null; updated_at: string | null; }
   | { id: number; page_id: number; title_zh: string; title_en: string; type: "timeline";        sort_order: number; visible: boolean; content: TimelineContent;       created_at: string | null; updated_at: string | null; }
   | { id: number; page_id: number; title_zh: string; title_en: string; type: "profile_hero";    sort_order: number; visible: boolean; content: ProfileHeroContent;    created_at: string | null; updated_at: string | null; }
-  | { id: number; page_id: number; title_zh: string; title_en: string; type: "cta_band";       sort_order: number; visible: boolean; content: CtaBandContent;       created_at: string | null; updated_at: string | null; });
+  | { id: number; page_id: number; title_zh: string; title_en: string; type: "cta_band";       sort_order: number; visible: boolean; content: CtaBandContent;       created_at: string | null; updated_at: string | null; }
+  | { id: number; page_id: number; title_zh: string; title_en: string; type: "judgment_demo"; sort_order: number; visible: boolean; content: JudgmentDemoContent; created_at: string | null; updated_at: string | null; }
+  | { id: number; page_id: number; title_zh: string; title_en: string; type: "featured_work"; sort_order: number; visible: boolean; content: FeaturedWorkContent; created_at: string | null; updated_at: string | null; }
+  | { id: number; page_id: number; title_zh: string; title_en: string; type: "converging_paths"; sort_order: number; visible: boolean; content: ConvergingPathsContent; created_at: string | null; updated_at: string | null; });
 
 // ===== SiteConfig =====
 export interface SiteConfig {

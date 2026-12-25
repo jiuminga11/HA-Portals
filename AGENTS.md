@@ -80,9 +80,10 @@ HA-PORTALS/
 - **复用 PSY OF XXMU 的 5 种 Section 类型**：rich_text, image_gallery, data_table, external_links, video — schema 字段完全一致
 - **双语分层管理**：UI 文本 → 前端 i18n JSON；Section 标题 → DB `title_zh`/`title_en`；Section content → 继承 PSY OF XXMU 单语 schema
 - **页面可见性**：由 `Page.visible` 统一管控（导航显示 + API 返回 + URL 可访问性）
-- **主题**：3 套配色预设（Teal+Amber / Deep Indigo+Sage / Forest+Terracotta），CSS 变量实现
-- **动效**：Framer Motion 微动效（入场/hover/过渡），保持克制
-- **字体**：Inter + Noto Sans SC + Noto Serif SC + JetBrains Mono（Google Fonts 国内 CDN，fallback 系统字体）
+- **主题**：6 套配色预设，默认「星轨」`star-trail`（取自站主肖像：藏青、银灰、一点暖光），CSS 变量实现；新增预设需同步 `themes.css`、`presets.ts`、`backend/app/schemas.py`
+- **视觉概念**：星轨长曝光 + 地平线。天空层（`.sky` + `StarTrails`）只用于首屏、内页页头、CTA 与登录页；内容区保持安静，不用玻璃卡片、光斑、渐变文字
+- **动效**：仅 CSS 过渡与一处 Canvas 星轨，保持克制，遵守 reduced-motion
+- **字体**：系统中文无衬线字体栈（苹方 / 思源黑体 / 微软雅黑），不加载外部字体
 - **Backend**：Pydantic v2 语法，所有路由用 HTTPException
 - **Frontend**：TypeScript 严格模式，Discriminated union types for Section
 - **Auth**：username/password → JWT，两级权限（和 PSY OF XXMU 一致）
